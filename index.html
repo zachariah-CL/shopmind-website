@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopmind Systems · From a sketch to cut files you can trust</title>
-<meta name="description" content="Shopmind Systems builds design systems for fabricators. Say what you want, or send a photo or sketch. AI reads it; code builds the part and checks it can be made on your machines.">
+<title>Shopmind Systems · Drafting for fabricators</title>
+<meta name="description" content="Drafting for fabricators. Send a sketch, a photo or an old drawing, and get back dimensioned drawings, 3D models, flat patterns and cut files. Quoted per job.">
 <link rel="icon" href="assets/logo/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="assets/logo/shopmind-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
@@ -99,95 +99,51 @@ header.site .btn { padding: 10px 18px; font-size: 16px; }
   background: var(--white); border: 1px solid var(--line); border-radius: 14px;
   padding: 26px 24px 18px; box-shadow: 0 18px 40px -24px rgba(31, 35, 40, .35);
 }
-.hero-figure figcaption {
-  display: flex; justify-content: space-between; gap: 12px;
-  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
-  font-size: 15px; color: var(--muted);
-}
-.check { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 500; }
-.check::before {
-  content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--orange);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8'/%3E%3C/svg%3E");
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
 
 /* Sections */
 section { padding: 96px 0; }
 .section-head { max-width: 720px; margin-bottom: 52px; }
 .section-head h2 { font-size: clamp(32px, 3.6vw, 44px); margin-top: 10px; }
 .section-head p { margin-top: 16px; font-size: 20px; color: var(--muted); }
-.section-head p.eyebrow, .how .section-head p.eyebrow { margin-top: 0; font-size: 14px; color: var(--orange); }
+.section-head p.eyebrow { margin-top: 0; font-size: 14px; color: var(--orange); }
+
+/* What I draw */
+.draw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.draw {
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+  padding: 30px 30px 28px;
+}
+.draw h3 { font-size: 24px; margin-bottom: 10px; }
+.draw p { color: var(--ink-2); }
+.draw ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.draw li { display: flex; gap: 10px; font-size: 16px; color: var(--ink-2); }
+.draw li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 9px; background: var(--orange); transform: rotate(45deg); }
+
+/* What you get */
+.get { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.deliver-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.deliver {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px;
+}
+.deliver svg { width: 44px; height: 44px; margin-bottom: 14px; }
+.deliver h3 { font-size: 19px; margin-bottom: 6px; }
+.deliver p { font-size: 15px; color: var(--muted); }
+.note { margin-top: 32px; font-size: 16px; color: var(--muted); max-width: 760px; }
 
 /* How it works */
 .how { background: var(--dark); color: var(--on-dark); }
 .how .section-head p { color: var(--on-dark-muted); }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: step; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
 .steps li {
-  position: relative; background: var(--dark-2); border-radius: var(--radius);
-  padding: 26px 22px 24px; border-top: 3px solid var(--ink-2);
+  background: var(--dark-2); border-radius: var(--radius);
+  padding: 26px 22px 24px; border-top: 3px solid var(--orange);
 }
-.steps li.ai { border-top-color: var(--on-dark-muted); }
-.steps li.code { border-top-color: var(--orange); }
 .steps li::before {
   counter-increment: step; content: counter(step);
   display: block; font-size: 40px; font-weight: 600; line-height: 1; color: var(--orange); margin-bottom: 14px;
 }
 .steps h3 { font-size: 21px; margin-bottom: 8px; }
 .steps p { font-size: 16px; color: var(--on-dark-muted); }
-.steps .who { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-muted); }
-.steps li.code .who { color: var(--orange); }
-.how-note {
-  margin-top: 36px; display: flex; gap: 14px; align-items: flex-start;
-  font-size: 19px; color: var(--on-dark); max-width: 760px;
-}
-.how-note strong { color: var(--orange); font-weight: 600; }
-
-/* Products */
-.products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.product {
-  background: var(--white); border: 1px solid var(--line); border-radius: 14px;
-  padding: 30px 30px 28px; display: flex; flex-direction: column;
-}
-.product-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-.product-top img { width: 56px; height: 56px; }
-.product h3 { font-size: 26px; }
-.product h3 span { color: var(--muted); font-weight: 500; }
-.product .kind { font-size: 15px; color: var(--muted); margin-top: 2px; }
-.product p.desc { color: var(--ink-2); }
-.product ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.product li { display: flex; gap: 10px; font-size: 16px; color: var(--ink-2); }
-.product li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 9px; background: var(--orange); transform: rotate(45deg); }
-.product .foot {
-  margin-top: auto; padding-top: 20px; font-size: 14px; color: var(--muted);
-}
-.product .foot span { display: block; padding-top: 14px; border-top: 1px dashed var(--line); }
-
-/* Ways to work */
-.ways { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ways-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-.way { border: 1px solid var(--line); border-radius: 14px; padding: 34px; background: var(--paper); }
-.way.featured { background: var(--dark); color: var(--on-dark); border-color: var(--dark); }
-.way p.tag, .way.featured > p.tag { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
-.way h3 { font-size: 30px; margin: 10px 0 12px; }
-.way > p { color: var(--muted); }
-.way.featured > p { color: var(--on-dark-muted); }
-.way ul { margin: 22px 0 28px; padding: 0; list-style: none; display: grid; gap: 10px; }
-.way li { display: flex; gap: 10px; }
-.way li::before { content: "—"; color: var(--orange); font-weight: 600; }
-.way .price { font-size: 15px; color: var(--muted); margin-top: 16px; }
-.way.featured .price { color: var(--on-dark-muted); }
-.way.featured .btn-ghost { border-color: var(--on-dark); color: var(--on-dark); }
-.way.featured .btn-ghost:hover { background: var(--on-dark); color: var(--dark); }
-
-/* Every job */
-.deliver-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-.deliver {
-  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px;
-}
-.deliver svg { width: 44px; height: 44px; margin-bottom: 14px; }
-.deliver h3 { font-size: 19px; margin-bottom: 6px; }
-.deliver p { font-size: 15px; color: var(--muted); }
-.deliver.record { border-color: var(--orange); background: var(--orange-tint); }
 
 /* Contact */
 .contact { background: var(--orange); color: var(--white); }
@@ -213,7 +169,6 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
 
 /* Narrow screens */
 @media (max-width: 1000px) {
-  .steps { grid-template-columns: repeat(2, 1fr); }
   .deliver-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 820px) {
@@ -222,14 +177,12 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
   header.site .btn { margin-left: auto; }
   header.site .logo img { height: 40px; }
   .hero .wrap, .contact .wrap { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 64px; }
-  .products-grid, .ways-grid { grid-template-columns: 1fr; }
+  .draw-grid, .steps { grid-template-columns: 1fr; }
   section { padding: 72px 0; }
-  .way { padding: 28px 24px; }
-  .product { padding: 26px 22px; }
+  .draw { padding: 26px 22px; }
 }
 @media (max-width: 520px) {
-  .steps, .deliver-grid { grid-template-columns: 1fr; }
-  .hero-figure figcaption { flex-direction: column; }
+  .deliver-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -240,12 +193,12 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Shopmind Systems, home"><img src="assets/logo/shopmind-logo-horizontal.svg" alt="Shopmind Systems" width="138" height="46"></a>
     <nav aria-label="Main">
+      <a href="#draw">What I draw</a>
+      <a href="#get">What you get</a>
       <a href="#how">How it works</a>
-      <a href="#products">Products</a>
-      <a href="#ways">Ways to work</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">Talk to us</a>
+    <a class="btn btn-primary" href="#contact">Send a job</a>
   </div>
 </header>
 
@@ -255,12 +208,12 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
 <div class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Systems for fabricators</p>
-      <h1>From a sketch to cut files <em>you can trust.</em></h1>
-      <p class="lede">Say what you want in words, or send a photo or sketch. AI reads what you want; code builds it and checks it can be made on your machines.</p>
+      <p class="eyebrow">Drafting for fabricators</p>
+      <h1>Drawings your workshop <em>can build from.</em></h1>
+      <p class="lede">Send a sketch, a photo, an old drawing or a few measurements. You get back clear, dimensioned drawings and the files to cut and fold the part.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#contact">Talk to us</a>
-        <a class="btn btn-ghost" href="#products">See the products</a>
+        <a class="btn btn-primary" href="#contact">Send a job</a>
+        <a class="btn btn-ghost" href="#draw">What I draw</a>
       </div>
     </div>
 
@@ -293,195 +246,114 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
         </g>
         <text x="362" y="196" text-anchor="middle" font-family="Barlow, sans-serif" font-size="13" fill="#5A5F66">folded, 3D part</text>
       </svg>
-      <figcaption>
-        <span class="check">Folds fit your press brake</span>
-        <span class="check">Cuts fit your laser</span>
-      </figcaption>
     </figure>
   </div>
 </div>
+
+<!-- WHAT I DRAW -->
+<section id="draw">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What I draw</p>
+      <h2>Drafting for one-off parts and small runs.</h2>
+      <p>For fabrication shops, trades and anyone with a part to make.</p>
+    </div>
+    <div class="draw-grid">
+      <article class="draw">
+        <h3>Sheet metal parts</h3>
+        <p>Folded and laser-cut parts, drawn with flat patterns and bend lines.</p>
+        <ul>
+          <li>Brackets, trays, boxes and covers</li>
+          <li>Gate and fence panels</li>
+          <li>Steel, aluminium, stainless and galvanised</li>
+        </ul>
+      </article>
+      <article class="draw">
+        <h3>Fabrication drawings</h3>
+        <p>Dimensioned drawings for the workshop floor.</p>
+        <ul>
+          <li>Welded frames and assemblies</li>
+          <li>Part lists and cut lengths</li>
+          <li>The sizes that matter, clearly marked</li>
+        </ul>
+      </article>
+      <article class="draw">
+        <h3>Redraws</h3>
+        <p>Old paper drawings, hand sketches and photos, redrawn clean.</p>
+        <ul>
+          <li>Faded or hand-drawn prints</li>
+          <li>A part measured from the one you have</li>
+          <li>Changes marked up on an old drawing</li>
+        </ul>
+      </article>
+      <article class="draw">
+        <h3>3D models</h3>
+        <p>A model of the part, to check by eye before anything is cut.</p>
+        <ul>
+          <li>Single parts and simple assemblies</li>
+          <li>Views you can send to a customer</li>
+          <li>Files to pass on to your cutter</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="get" id="get">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What you get</p>
+      <h2>The drawings and the files.</h2>
+    </div>
+    <div class="deliver-grid">
+      <div class="deliver">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 6H34V38H10Z" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><path d="M15 15H29M15 22H29M15 29H24" stroke="#E8590C" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>PDF drawings</h3>
+        <p>Dimensioned, ready to print for the workshop.</p>
+      </div>
+      <div class="deliver">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6L38 15V31L22 40L6 31V15Z M6 15L22 24L38 15 M22 24V40" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><path d="M22 24L38 15V31L22 40Z" fill="#E8590C"/></svg>
+        <h3>3D model</h3>
+        <p>To check by eye and send on.</p>
+      </div>
+      <div class="deliver">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 6H30V14H38V30H30V38H14V30H6V14H14Z" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><path d="M14 14H30V30H14Z" fill="none" stroke="#E8590C" stroke-width="2" stroke-dasharray="4 3"/></svg>
+        <h3>Flat patterns</h3>
+        <p>For folded parts, with the bend lines marked.</p>
+      </div>
+      <div class="deliver">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 6H28L36 14V38H10Z M28 6V14H36" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><text x="23" y="31" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="600" font-size="10" fill="#E8590C">DXF</text></svg>
+        <h3>Cut files</h3>
+        <p>DXF files for a laser or router.</p>
+      </div>
+    </div>
+    <p class="note">Drawings show how to make the part. They are not engineering certification: where a part needs sign-off, your engineer does that.</p>
+  </div>
+</section>
 
 <!-- HOW IT WORKS -->
 <section class="how" id="how">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">How it works</p>
-      <h2>AI reads. Code builds and checks.</h2>
-      <p>You don't learn a CAD program. You tell it what you want, the way you'd tell a draftsman.</p>
+      <h2>Three steps, by email.</h2>
+      <p>No software to learn and nothing to sign up for.</p>
     </div>
     <ol class="steps">
       <li>
-        <h3>You tell it</h3>
-        <p>In words, a sketch, a photo or an old drawing.</p>
-        <span class="who">You</span>
-      </li>
-      <li class="ai">
-        <h3>AI reads it</h3>
-        <p>Into sizes and choices, and asks when something isn't clear.</p>
-        <span class="who">AI</span>
-      </li>
-      <li class="code">
-        <h3>Code builds it</h3>
-        <p>The 3D part, the flats with bend lines, the cut files and the plan.</p>
-        <span class="who">Code</span>
-      </li>
-      <li class="code">
-        <h3>Code checks it</h3>
-        <p>Every fold against your brakes and every cut against your laser.</p>
-        <span class="who">Code</span>
+        <h3>Send the job</h3>
+        <p>A sketch, a photo, an old drawing or measurements, with the material if you know it.</p>
       </li>
       <li>
-        <h3>You sign it off</h3>
-        <p>Your name goes on it, then it goes to the cutter.</p>
-        <span class="who">You</span>
+        <h3>Get a quote</h3>
+        <p>A fixed price for the job before any work starts.</p>
+      </li>
+      <li>
+        <h3>Get your drawings</h3>
+        <p>Check them, ask for changes, then they're yours to build from.</p>
       </li>
     </ol>
-    <p class="how-note"><span>AI never decides whether a part can be made. <strong>The checks are code, every time,</strong> set to the machines in your own workshop.</span></p>
-  </div>
-</section>
-
-<!-- PRODUCTS -->
-<section id="products">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Products</p>
-      <h2>One way of working, made for each trade.</h2>
-      <p>Each product knows its own materials, machines and rules.</p>
-    </div>
-    <div class="products-grid">
-
-      <article class="product">
-        <div class="product-top">
-          <img src="assets/logo/shopmind-fab-icon.svg" alt="" width="56" height="56">
-          <div><h3>Shopmind <span>Fab</span></h3><p class="kind">Sheet metal, laser and press brake</p></div>
-        </div>
-        <p class="desc">Gate infill panels, trays, brackets and chassis parts. Built from your words or a photo, and checked against your own laser and brakes.</p>
-        <ul>
-          <li>3D part and flat patterns with bend lines</li>
-          <li>DXF cut files, ready for the laser</li>
-          <li>Steel, aluminium, stainless, galvanised and checker plate</li>
-        </ul>
-        <p class="foot"><span>Made to cut and fold. Strength is not checked: your engineering stays yours.</span></p>
-      </article>
-
-      <article class="product">
-        <div class="product-top">
-          <img src="assets/logo/shopmind-pools-icon.svg" alt="" width="56" height="56">
-          <div><h3>Shopmind <span>Pools</span></h3><p class="kind">Fibreglass pool moulds</p></div>
-        </div>
-        <p class="desc">Pick or draw the pool shape and get the rib set for the plug: every rib cut file, the timber and plank lists, and the order to build it.</p>
-        <ul>
-          <li>Rib cut files for a router, laid out on 1200 × 2400 sheets</li>
-          <li>Rib spacing you set, spread evenly</li>
-          <li>Cut lists for the timber and the planks</li>
-        </ul>
-        <p class="foot"><span>Built around 16 mm MDF ribs and a 5° wall taper; your own sizes go in.</span></p>
-      </article>
-
-      <article class="product">
-        <div class="product-top">
-          <img src="assets/logo/shopmind-engineering-icon.svg" alt="" width="56" height="56">
-          <div><h3>Shopmind <span>Engineering</span></h3><p class="kind">Vehicle FEA</p></div>
-        </div>
-        <p class="desc">We measure or scan the part, model it in 3D and run finite element analysis to the load cases your certifier asks for, such as VSB 14 Section LS.</p>
-        <ul>
-          <li>Rear axles, chassis and modified parts</li>
-          <li>3D model files and a written report</li>
-          <li>Load cases set out the way your engineer expects</li>
-        </ul>
-        <p class="foot"><span>We don't certify. Your engineer reviews and signs the report.</span></p>
-      </article>
-
-      <article class="product">
-        <div class="product-top">
-          <img src="assets/logo/shopmind-drafting-icon.svg" alt="" width="56" height="56">
-          <div><h3>Shopmind <span>Drafting</span></h3><p class="kind">We draw it for you</p></div>
-        </div>
-        <p class="desc">Send a sketch, a photo or an old drawing. We send back the model and the files your workshop needs, checked the same way.</p>
-        <ul>
-          <li>3D models, flat patterns and cut files</li>
-          <li>Shop drawings with the sizes that matter</li>
-          <li>No software to learn, pay by the job</li>
-        </ul>
-        <p class="foot"><span>Good for one-off jobs, or to try us before you sign up.</span></p>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- WAYS TO WORK -->
-<section class="ways" id="ways">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Ways to work</p>
-      <h2>We draw it, or you run it.</h2>
-      <p>Start with one job. Move your workshop onto it when you're ready.</p>
-    </div>
-    <div class="ways-grid">
-      <div class="way">
-        <p class="tag">Per job</p>
-        <h3>We draw it for you</h3>
-        <p>Send us the job. We build it, check it and send you the files.</p>
-        <ul>
-          <li>Nothing to install or learn</li>
-          <li>Checked against your machines</li>
-          <li>Files sent back to you, ready to cut</li>
-        </ul>
-        <a class="btn btn-ghost" href="#contact">Send us a job</a>
-        <p class="price">Quoted per job.</p>
-      </div>
-      <div class="way featured">
-        <p class="tag">Subscription</p>
-        <h3>Run it in your shop</h3>
-        <p>Your team designs its own parts, set up to your workshop.</p>
-        <ul>
-          <li>Your machines, materials and rules loaded once</li>
-          <li>Accounts for your team, with named sign-off</li>
-          <li>AI included in the plan: no extra accounts</li>
-          <li>A record of every change and who signed it</li>
-        </ul>
-        <a class="btn btn-primary" href="#contact">Ask about a subscription</a>
-        <p class="price">Pricing on request.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EVERY JOB -->
-<section id="deliver">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">What you get</p>
-      <h2>Everything the workshop needs, and the record.</h2>
-    </div>
-    <div class="deliver-grid">
-      <div class="deliver">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6L38 15V31L22 40L6 31V15Z M6 15L22 24L38 15 M22 24V40" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><path d="M22 24L38 15V31L22 40Z" fill="#E8590C"/></svg>
-        <h3>The 3D part</h3>
-        <p>To check by eye and send on.</p>
-      </div>
-      <div class="deliver">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 6H30V14H38V30H30V38H14V30H6V14H14Z" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><path d="M14 14H30V30H14Z" fill="none" stroke="#E8590C" stroke-width="2" stroke-dasharray="4 3"/></svg>
-        <h3>Flat patterns</h3>
-        <p>With the bend lines and fold order.</p>
-      </div>
-      <div class="deliver">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 6H28L36 14V38H10Z M28 6V14H36" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><text x="23" y="31" text-anchor="middle" font-family="Barlow, sans-serif" font-weight="600" font-size="10" fill="#E8590C">DXF</text></svg>
-        <h3>Cut files</h3>
-        <p>For your laser or router.</p>
-      </div>
-      <div class="deliver">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 6H34V38H10Z" fill="none" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><path d="M15 15H29M15 22H29M15 29H24" stroke="#E8590C" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <h3>A short plan</h3>
-        <p>What to cut, fold and fit, in order.</p>
-      </div>
-      <div class="deliver record">
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 6H34V38H10Z" fill="#FFFFFF" stroke="#1F2328" stroke-width="2" stroke-linejoin="round"/><path d="M15 26L20 31L30 18" fill="none" stroke="#E8590C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>The record</h3>
-        <p>What was asked, what changed, and who signed it off.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -489,19 +361,18 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
-      <h2>Tell us what you're making.</h2>
-      <p>Send a sketch, a photo or a few words about the job. We'll tell you how we'd build it and what it would cost.</p>
+      <h2>Tell me what you're making.</h2>
+      <p>Send a sketch, a photo or a few words about the job. I'll reply with what I'd draw and what it would cost.</p>
     </div>
     <div class="contact-card">
       <p class="label">Email</p>
-      <!-- PLACEHOLDER: this address works only once shopmindsystems.com.au is bought and the mailbox is set up. -->
       <a class="mail" href="mailto:info@shopmindsystems.com.au">info@<wbr>shopmindsystems.com.au</a>
       <ul>
         <li>What you want made</li>
         <li>A photo, sketch or drawing</li>
-        <li>Your material and machines, if you know them</li>
+        <li>The material and sizes, if you know them</li>
       </ul>
-      <a class="btn btn-primary" href="mailto:info@shopmindsystems.com.au?subject=A%20job%20for%20Shopmind">Email us a job</a>
+      <a class="btn btn-primary" href="mailto:info@shopmindsystems.com.au?subject=A%20drawing%20job">Email a job</a>
     </div>
   </div>
 </section>
@@ -512,12 +383,11 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
   <div class="wrap">
     <img src="assets/logo/shopmind-logo-horizontal-dark-bg.svg" alt="Shopmind Systems" width="150" height="50">
     <nav aria-label="Footer">
+      <a href="#draw">What I draw</a>
+      <a href="#get">What you get</a>
       <a href="#how">How it works</a>
-      <a href="#products">Products</a>
-      <a href="#ways">Ways to work</a>
       <a href="#contact">Contact</a>
     </nav>
-    <!-- PLACEHOLDER: add the ABN once the ATO issues it, e.g. "ACN 704 946 270 · ABN 00 000 000 000". -->
     <p class="legal">© 2026 Shopmind Systems Pty Ltd · ACN 704 946 270. Australia.</p>
   </div>
 </footer>
