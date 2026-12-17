@@ -3,8 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shopmind Systems · Drafting for fabricators</title>
-<meta name="description" content="Drafting for fabricators. Send a sketch, a photo or an old drawing, and get back dimensioned drawings, 3D models, flat patterns and cut files. Quoted per job.">
+<title>Drafting Services for Fabricators | Shopmind Systems</title>
+<meta name="description" content="Sheet metal and fabrication drafting in Australia. Send a sketch, a photo or an old drawing, and get back dimensioned drawings, 3D models, flat patterns and DXF cut files. Quoted per job.">
+<link rel="canonical" href="https://shopmindsystems.com.au/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shopmind Systems">
+<meta property="og:locale" content="en_AU">
+<meta property="og:url" content="https://shopmindsystems.com.au/">
+<meta property="og:title" content="Drafting Services for Fabricators | Shopmind Systems">
+<meta property="og:description" content="Send a sketch, a photo or an old drawing. Get back dimensioned drawings, 3D models, flat patterns and DXF cut files.">
+<meta property="og:image" content="https://shopmindsystems.com.au/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Shopmind Systems",
+  "legalName": "Shopmind Systems Pty Ltd",
+  "url": "https://shopmindsystems.com.au/",
+  "logo": "https://shopmindsystems.com.au/assets/logo/apple-touch-icon.png",
+  "image": "https://shopmindsystems.com.au/assets/og-image.png",
+  "email": "info@shopmindsystems.com.au",
+  "description": "Drafting for fabricators: sheet metal parts, fabrication drawings, redraws of old drawings, 3D models, flat patterns and DXF cut files.",
+  "areaServed": { "@type": "Country", "name": "Australia" },
+  "knowsAbout": ["Sheet metal drafting", "Fabrication drawings", "Flat patterns", "DXF cut files", "3D CAD models"]
+}
+</script>
 <link rel="icon" href="assets/logo/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="assets/logo/shopmind-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
@@ -157,6 +184,10 @@ section { padding: 96px 0; }
 .contact-card ul { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 16px; color: var(--ink-2); }
 .contact-card li::before { content: "+ "; color: var(--orange); font-weight: 600; }
 .contact-card .btn { width: 100%; justify-content: center; }
+.contact-card .mail-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.contact-card .mail-alt .btn { padding: 11px 10px; font-size: 15px; background: none; cursor: pointer; }
+.contact-card .mail-alt .btn:hover { background: var(--ink); color: var(--white); }
+.contact-card .mail-hint { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: none; }
 
 /* Footer */
 footer.site { background: var(--dark); color: var(--on-dark-muted); padding: 48px 0 40px; font-size: 15px; }
@@ -373,6 +404,11 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
         <li>The material and sizes, if you know them</li>
       </ul>
       <a class="btn btn-primary" href="mailto:info@shopmindsystems.com.au?subject=A%20drawing%20job">Email a job</a>
+      <div class="mail-alt">
+        <button type="button" class="btn btn-ghost" id="copy-mail" data-mail="info@shopmindsystems.com.au">Copy address</button>
+        <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@shopmindsystems.com.au&amp;su=A%20drawing%20job" target="_blank" rel="noopener">Open in Gmail</a>
+      </div>
+      <p class="mail-hint">If the button doesn't open your email, copy the address or use Gmail.</p>
     </div>
   </div>
 </section>
@@ -391,6 +427,30 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
     <p class="legal">© 2026 Shopmind Systems Pty Ltd · ACN 704 946 270. Australia.</p>
   </div>
 </footer>
+
+<script>
+document.getElementById("copy-mail").addEventListener("click", function () {
+  var btn = this, mail = btn.getAttribute("data-mail");
+  function say(t) { btn.textContent = t; setTimeout(function () { btn.textContent = "Copy address"; }, 2500); }
+  function fallback() {
+    var ok = false, ta = document.createElement("textarea");
+    ta.value = mail; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) { say("Copied"); return; }
+    var range = document.createRange(), sel = window.getSelection();
+    range.selectNodeContents(document.querySelector(".contact-card a.mail"));
+    sel.removeAllRanges(); sel.addRange(range);
+    say("Press Ctrl+C");
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(mail).then(function () { say("Copied"); }, fallback);
+  } else {
+    fallback();
+  }
+});
+</script>
 
 </body>
 </html>
