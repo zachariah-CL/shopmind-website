@@ -88,6 +88,31 @@ header.site .btn { padding: 10px 18px; font-size: 16px; }
   background: var(--white); border: 1px solid var(--line); border-radius: 14px;
   padding: 26px 24px 18px; box-shadow: 0 18px 40px -24px rgba(31, 35, 40, .35);
 }
+/* Hero drawing sheet: flat pattern, ISO view and title block */
+.hero-sheet { padding: 14px; }
+.hero-sheet .sheet {
+  position: relative; border: 1.5px solid var(--ink); padding: 10px; background-color: var(--white);
+  background-image: linear-gradient(#EEF0F2 1px, transparent 1px), linear-gradient(90deg, #EEF0F2 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.hero-sheet .sheet-flat { width: 66%; height: auto; margin: 10px 0 4px 4px; mix-blend-mode: multiply; }
+.hero-sheet .sheet-iso {
+  position: absolute; right: 14px; top: 22px; width: 31%;
+  background: var(--paper); border: 1px solid var(--ink);
+}
+.hero-sheet .sheet-iso img { width: 100%; height: auto; }
+.hero-sheet .sheet-iso span {
+  position: absolute; left: 6px; bottom: 4px;
+  font: 600 10px "Barlow", sans-serif; letter-spacing: .08em; color: var(--muted);
+}
+.hero-sheet .tblock {
+  width: 100%; border-collapse: collapse; margin-top: 8px; background: var(--white);
+  font: 500 13px/1.35 "Barlow", sans-serif; color: var(--ink);
+}
+.hero-sheet .tblock td { border: 1px solid var(--ink); padding: 4px 8px; vertical-align: top; }
+.hero-sheet .tblock small { display: block; font-size: 9px; letter-spacing: .1em; color: var(--muted); }
+.hero-sheet .tb-logo { width: 34%; vertical-align: middle !important; }
+.hero-sheet .tb-logo img { width: 100%; max-width: 130px; height: auto; }
 
 /* Sections */
 section { padding: 96px 0; }
