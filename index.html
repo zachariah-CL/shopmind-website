@@ -36,188 +36,7 @@
 <link rel="icon" href="assets/logo/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="assets/logo/shopmind-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<style>
-@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("assets/fonts/Barlow-Regular.ttf") format("truetype"); }
-@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("assets/fonts/Barlow-Medium.ttf") format("truetype"); }
-@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("assets/fonts/Barlow-SemiBold.ttf") format("truetype"); }
-
-:root {
-  --orange: #E8590C;
-  --orange-dark: #C44A08;
-  --orange-tint: #FDF0E8;
-  --ink: #1F2328;
-  --ink-2: #3A3D42;
-  --muted: #5A5F66;
-  --line: #DEDFE1;
-  --paper: #F7F7F5;
-  --white: #FFFFFF;
-  --dark: #1F2328;
-  --dark-2: #2A2E34;
-  --on-dark: #F2F3F5;
-  --on-dark-muted: #A4A8AE;
-  --radius: 10px;
-  --wrap: 1120px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--ink);
-  background: var(--paper);
-  -webkit-font-smoothing: antialiased;
-}
-img, svg { display: block; max-width: 100%; }
-a { color: inherit; }
-h1, h2, h3 { font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
-p { margin: 0; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-.eyebrow {
-  font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--orange);
-}
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 22px; border-radius: 8px;
-  font: 600 17px/1 "Barlow", sans-serif; text-decoration: none;
-  border: 2px solid transparent; transition: background .15s, border-color .15s, color .15s;
-}
-.btn-primary { background: var(--orange); color: var(--white); }
-.btn-primary:hover { background: var(--orange-dark); }
-.btn-ghost { border-color: var(--ink); color: var(--ink); }
-.btn-ghost:hover { background: var(--ink); color: var(--white); }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-
-/* Header */
-header.site {
-  position: sticky; top: 0; z-index: 10;
-  background: rgba(247, 247, 245, 0.94);
-  backdrop-filter: saturate(1.4) blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-header.site .wrap { display: flex; align-items: center; gap: 32px; height: 72px; }
-header.site .logo img { height: 46px; width: auto; }
-header.site nav { display: flex; gap: 28px; margin-left: auto; }
-header.site nav a { text-decoration: none; font-weight: 500; color: var(--ink-2); }
-header.site nav a:hover { color: var(--orange); }
-header.site .btn { padding: 10px 18px; font-size: 16px; }
-
-/* Hero */
-.hero {
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(#EBEBE8 1px, transparent 1px),
-    linear-gradient(90deg, #EBEBE8 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: -1px -1px;
-  border-bottom: 1px solid var(--line);
-}
-.hero .wrap {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
-  padding-top: 88px; padding-bottom: 96px;
-}
-.hero h1 { font-size: clamp(40px, 5.2vw, 62px); margin: 14px 0 22px; }
-.hero h1 em { font-style: normal; color: var(--orange); }
-.hero .lede { font-size: 21px; color: var(--ink-2); max-width: 34em; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
-.hero-figure {
-  margin: 0;
-  background: var(--white); border: 1px solid var(--line); border-radius: 14px;
-  padding: 26px 24px 18px; box-shadow: 0 18px 40px -24px rgba(31, 35, 40, .35);
-}
-
-/* Sections */
-section { padding: 96px 0; }
-.section-head { max-width: 720px; margin-bottom: 52px; }
-.section-head h2 { font-size: clamp(32px, 3.6vw, 44px); margin-top: 10px; }
-.section-head p { margin-top: 16px; font-size: 20px; color: var(--muted); }
-.section-head p.eyebrow { margin-top: 0; font-size: 14px; color: var(--orange); }
-
-/* What we draw */
-.draw-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.draw {
-  background: var(--white); border: 1px solid var(--line); border-radius: 14px;
-  padding: 30px 30px 28px;
-}
-.draw h3 { font-size: 24px; margin-bottom: 10px; }
-.draw p { color: var(--ink-2); }
-.draw ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.draw li { display: flex; gap: 10px; font-size: 16px; color: var(--ink-2); }
-.draw li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 9px; background: var(--orange); transform: rotate(45deg); }
-
-/* What you get */
-.get { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.deliver-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.deliver {
-  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px;
-}
-.deliver svg { width: 44px; height: 44px; margin-bottom: 14px; }
-.deliver h3 { font-size: 19px; margin-bottom: 6px; }
-.deliver p { font-size: 15px; color: var(--muted); }
-.note { margin-top: 32px; font-size: 16px; color: var(--muted); max-width: 760px; }
-
-/* How it works */
-.how { background: var(--dark); color: var(--on-dark); }
-.how .section-head p { color: var(--on-dark-muted); }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
-.steps li {
-  background: var(--dark-2); border-radius: var(--radius);
-  padding: 26px 22px 24px; border-top: 3px solid var(--orange);
-}
-.steps li::before {
-  counter-increment: step; content: counter(step);
-  display: block; font-size: 40px; font-weight: 600; line-height: 1; color: var(--orange); margin-bottom: 14px;
-}
-.steps h3 { font-size: 21px; margin-bottom: 8px; }
-.steps p { font-size: 16px; color: var(--on-dark-muted); }
-
-/* Contact */
-.contact { background: var(--orange); color: var(--white); }
-.contact .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
-.contact h2 { font-size: clamp(34px, 4vw, 50px); }
-.contact p { font-size: 20px; margin-top: 16px; color: #FFE9DC; max-width: 30em; }
-.contact-card { background: var(--white); color: var(--ink); border-radius: 14px; padding: 30px; }
-.contact-card .label { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.contact-card a.mail { display: block; font-size: clamp(18px, 5vw, 24px); font-weight: 600; margin: 6px 0 18px; text-decoration: none; color: var(--ink); overflow-wrap: anywhere; }
-.contact-card a.mail:hover { color: var(--orange); }
-.contact-card ul { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 16px; color: var(--ink-2); }
-.contact-card li::before { content: "+ "; color: var(--orange); font-weight: 600; }
-.contact-card .btn { width: 100%; justify-content: center; }
-.contact-card .mail-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.contact-card .mail-alt .btn { padding: 11px 10px; font-size: 15px; background: none; cursor: pointer; }
-.contact-card .mail-alt .btn:hover { background: var(--ink); color: var(--white); }
-.contact-card .mail-hint { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: none; }
-
-/* Footer */
-footer.site { background: var(--dark); color: var(--on-dark-muted); padding: 48px 0 40px; font-size: 15px; }
-footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
-footer.site img { height: 50px; width: auto; }
-footer.site nav { display: flex; gap: 22px; flex-wrap: wrap; }
-footer.site nav a { text-decoration: none; color: var(--on-dark-muted); }
-footer.site nav a:hover { color: var(--on-dark); }
-footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(--ink-2); }
-
-/* Narrow screens */
-@media (max-width: 1000px) {
-  .deliver-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 820px) {
-  body { font-size: 17px; }
-  header.site nav { display: none; }
-  header.site .btn { margin-left: auto; }
-  header.site .logo img { height: 40px; }
-  .hero .wrap, .contact .wrap { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 64px; }
-  .draw-grid, .steps { grid-template-columns: 1fr; }
-  section { padding: 72px 0; }
-  .draw { padding: 26px 22px; }
-}
-@media (max-width: 520px) {
-  .deliver-grid { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
@@ -226,6 +45,7 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
     <a class="logo" href="#top" aria-label="Shopmind Systems, home"><img src="assets/logo/shopmind-logo-horizontal.svg" alt="Shopmind Systems" width="138" height="46"></a>
     <nav aria-label="Main">
       <a href="#draw">What we draw</a>
+      <a href="#work">Examples</a>
       <a href="#get">What you get</a>
       <a href="#how">How it works</a>
       <a href="#contact">Contact</a>
@@ -299,6 +119,8 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
           <li>Gate and fence panels</li>
           <li>Steel, aluminium, stainless and galvanised</li>
         </ul>
+        <a class="more" href="/sheet-metal-drafting/">Sheet metal drafting →</a>
+        <a class="more" href="/gate-panel-design/" style="margin-left:18px">Gate panels →</a>
       </article>
       <article class="draw">
         <h3>Fabrication drawings</h3>
@@ -308,6 +130,7 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
           <li>Part lists and cut lengths</li>
           <li>The sizes that matter, clearly marked</li>
         </ul>
+        <a class="more" href="/fabrication-drawings/">Fabrication drawings →</a>
       </article>
       <article class="draw">
         <h3>Redraws</h3>
@@ -317,6 +140,7 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
           <li>A part measured from the one you have</li>
           <li>Changes marked up on an old drawing</li>
         </ul>
+        <a class="more" href="/redraws/">Redraws →</a>
       </article>
       <article class="draw">
         <h3>3D models</h3>
@@ -327,6 +151,25 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
           <li>Files to pass on to your cutter</li>
         </ul>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section class="tight alt" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Examples</p>
+      <h2>Some of the parts we've drawn.</h2>
+      <p>3D models from our drafting work. Each one comes with drawings, flat patterns and cut files.</p>
+    </div>
+    <div class="work-grid">
+      <figure class="work"><img src="/assets/work/gate-infill-panel.webp" alt="Laser-cut gate infill panel with a wave top, stingray and octopus pattern" width="960" height="720" loading="lazy"><figcaption><strong>Gate infill panel</strong><span>Laser-cut pattern, 2450 × 1200 sheet</span></figcaption></figure>
+      <figure class="work"><img src="/assets/work/battery-box.webp" alt="Folded galvanised steel battery box with lid and mounting feet" width="960" height="720" loading="lazy"><figcaption><strong>Battery box</strong><span>Folded steel box with lid, for a ute tray</span></figcaption></figure>
+      <figure class="work"><img src="/assets/work/under-tray-tool-drawer.webp" alt="Under-tray tool drawer, folded sheet metal shell with lid and cross members" width="960" height="720" loading="lazy"><figcaption><strong>Under-tray tool drawer</strong><span>Folded shell, lid and cross members</span></figcaption></figure>
+      <figure class="work"><img src="/assets/work/shed-cupboard.webp" alt="Sheet metal shed cupboard with three shelves" width="960" height="720" loading="lazy"><figcaption><strong>Shed cupboard</strong><span>Folded sides, back and shelves</span></figcaption></figure>
+      <figure class="work"><img src="/assets/work/canopy-battery-box.webp" alt="Canopy battery box with bolt-down rim frame and lid" width="960" height="720" loading="lazy"><figcaption><strong>Canopy battery box</strong><span>Pan, rim frame, lid and clamp bar</span></figcaption></figure>
+      <figure class="work"><img src="/assets/work/light-bar-riser-legs.webp" alt="Pair of folded light bar riser legs with bolt holes" width="960" height="720" loading="lazy"><figcaption><strong>Light bar riser legs</strong><span>Folded brackets, left and right</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -418,40 +261,19 @@ footer.site .legal { width: 100%; padding-top: 24px; border-top: 1px solid var(-
 
 <footer class="site">
   <div class="wrap">
-    <img src="assets/logo/shopmind-logo-horizontal-dark-bg.svg" alt="Shopmind Systems" width="150" height="50">
-    <nav aria-label="Footer">
-      <a href="#draw">What we draw</a>
-      <a href="#get">What you get</a>
-      <a href="#how">How it works</a>
-      <a href="#contact">Contact</a>
+    <img src="/assets/logo/shopmind-logo-horizontal-dark-bg.svg" alt="Shopmind Systems" width="150" height="50">
+    <nav aria-label="Services">
+      <a href="/sheet-metal-drafting/">Sheet metal drafting</a>
+      <a href="/fabrication-drawings/">Fabrication drawings</a>
+      <a href="/gate-panel-design/">Gate and fence panels</a>
+      <a href="/redraws/">Redraws</a>
+      <a href="/#contact">Contact</a>
     </nav>
     <p class="legal">© 2026 Shopmind Systems Pty Ltd · ACN 704 946 270. Darwin, NT, Australia.</p>
   </div>
 </footer>
 
-<script>
-document.getElementById("copy-mail").addEventListener("click", function () {
-  var btn = this, mail = btn.getAttribute("data-mail");
-  function say(t) { btn.textContent = t; setTimeout(function () { btn.textContent = "Copy address"; }, 2500); }
-  function fallback() {
-    var ok = false, ta = document.createElement("textarea");
-    ta.value = mail; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    if (ok) { say("Copied"); return; }
-    var range = document.createRange(), sel = window.getSelection();
-    range.selectNodeContents(document.querySelector(".contact-card a.mail"));
-    sel.removeAllRanges(); sel.addRange(range);
-    say("Press Ctrl+C");
-  }
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(mail).then(function () { say("Copied"); }, fallback);
-  } else {
-    fallback();
-  }
-});
-</script>
+<script src="/assets/site.js" defer></script>
 
 </body>
 </html>
